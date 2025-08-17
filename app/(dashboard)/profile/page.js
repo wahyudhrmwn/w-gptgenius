@@ -1,19 +1,20 @@
-
-import React from 'react'
-import { auth, UserProfile } from '@clerk/nextjs'
-import { fetchUserTokensById } from '@/utils/action'
+import React from "react";
+import { auth, UserProfile } from "@clerk/nextjs";
+import { fetchUserTokensById } from "@/utils/action";
 
 const ProfilePage = async () => {
-  const { userId } = auth()
-  const currentTokens = await fetchUserTokensById(userId)
+  const { userId } = auth();
+  const currentTokens = await fetchUserTokensById(userId);
   return (
-    <div>
-      <h2 className='mb-8 ml-8 text-xl font-extrabold'>
+    <div className="w-full max-w-full overflow-hidden">
+      <h2 className="mb-6 sm:mb-8 text-lg sm:text-xl font-extrabold">
         Token Amount : {currentTokens}
       </h2>
-      <UserProfile />
+      <div className="w-full max-w-4xl">
+        <UserProfile />
+      </div>
     </div>
-  )
-}
+  );
+};
 
-export default ProfilePage
+export default ProfilePage;

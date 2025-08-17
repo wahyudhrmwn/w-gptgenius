@@ -12,11 +12,10 @@ import {
 import toast from "react-hot-toast";
 import { useAuth } from "@clerk/nextjs";
 
-
 const NewTour = () => {
   const queryClient = useQueryClient();
 
-  const { userId } = useAuth()
+  const { userId } = useAuth();
 
   const {
     mutate,
@@ -26,11 +25,11 @@ const NewTour = () => {
     mutationFn: async (destination) => {
       const existingTour = await getExistingTour(destination);
       if (existingTour) return existingTour;
-      
-      const currentTokens = await fetchUserTokensById(userId)
+
+      const currentTokens = await fetchUserTokensById(userId);
       if (currentTokens < 300) {
-        toast.error('Token balance too low...')
-        return
+        toast.error("Token balance too low...");
+        return;
       }
 
       const newTour = await generateTourResponse(destination);
@@ -39,15 +38,13 @@ const NewTour = () => {
         return null;
       }
 
-      
       const response = await createNewTour(newTour.tour);
-      queryClient.invalidateQueries({ queryKey: ['tours'] });
+      queryClient.invalidateQueries({ queryKey: ["tours"] });
 
-      const newTokens = await subtractTokens(userId, newTour.tokens)
-      toast.success(`${newTokens} token remaining...`)
-      
+      const newTokens = await subtractTokens(userId, newTour.tokens);
+      toast.success(`${newTokens} token remaining...`);
+
       return newTour.tour;
-      
     },
   });
 
@@ -66,23 +63,28 @@ const NewTour = () => {
   return (
     <>
       <form onSubmit={handleSubmit} className="max-w-2xl">
-        <h2 className="mb-4">Select your dream destination</h2>
-        <div className="join w-full">
+        <h2 className="mb-4 text-xl sm:text-2xl">
+          Select your dream destination
+        </h2>
+        <div className="flex flex-col sm:flex-row sm:join w-full gap-2 sm:gap-0">
           <input
             type="text"
-            className="input input-bordered join-item w-full"
+            className="input input-bordered w-full sm:join-item"
             placeholder="city"
             name="city"
             required
           />
           <input
             type="text"
-            className="input input-bordered join-item w-full"
+            className="input input-bordered w-full sm:join-item"
             placeholder="country"
             name="country"
             required
           />
-          <button className="btn btn-primary join-item" type="submit">
+          <button
+            className="btn btn-primary w-full sm:w-auto sm:join-item"
+            type="submit"
+          >
             generate tour
           </button>
         </div>

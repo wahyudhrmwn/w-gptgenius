@@ -1,20 +1,22 @@
-import React from 'react'
-import { UserButton, currentUser, auth } from '@clerk/nextjs'
-import { fetchOrGenerateTokens } from '@/utils/action'
+import React from "react";
+import { UserButton, currentUser, auth } from "@clerk/nextjs";
+import { fetchOrGenerateTokens } from "@/utils/action";
 
 const MemberProfile = async () => {
-  const user = await currentUser()
+  const user = await currentUser();
 
-  const { userId } = auth()
+  const { userId } = auth();
 
-  await fetchOrGenerateTokens(userId)
+  await fetchOrGenerateTokens(userId);
 
   return (
-    <div className='px-4 flex items-center gap-2'>
-      <UserButton afterSignOutUrl='/' />
-      <p>{user.emailAddresses[0].emailAddress}</p>
+    <div className="px-1 sm:px-4 flex items-center gap-2">
+      <UserButton afterSignOutUrl="/" />
+      <p className="text-xs sm:text-sm truncate">
+        {user.emailAddresses[0].emailAddress}
+      </p>
     </div>
-  )
-}
+  );
+};
 
-export default MemberProfile
+export default MemberProfile;
